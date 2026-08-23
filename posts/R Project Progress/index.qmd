@@ -111,6 +111,7 @@ class(filtered_data$location)
 
 
 # Graph of death rates vs. SDI 
+# Use geom_errorbar() to include upper and lower ASDR values 
 
 ggplot(filtered_data, aes(x = location, y = val)) + 
   geom_errorbar(
