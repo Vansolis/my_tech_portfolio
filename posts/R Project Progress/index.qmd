@@ -1,11 +1,10 @@
 ---
-title: Breast Cancer Mortality Rates and Global Development Indices 
-subtitle: R Project Workflow and Analysis Progress 
-author: "V.S."
-date: "2026-08-20"
+title: "Breast Cancer Mortality Rates and Global Development Indices""
+subtitle: R Project Workflow and Analysis Progress
+date: 2026-08-20"
 ---
 
-After learning the basics of R these past three days, it is now time to create my own project!
+After learning some basic R skills these past three days, it is now time to create my own project!
 
 This data set on global trends and forecasts of breast cancer interests me:
 
