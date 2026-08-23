@@ -1,8 +1,7 @@
 ---
-
----
 title: "Breast Cancer Mortality Rates and Global Development Indices"
 subtitle: "R Project Workflow and Analysis Progress"
+author: "V.S"
 date: "2026-08-20"
 ---
 
