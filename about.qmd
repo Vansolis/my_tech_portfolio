@@ -10,4 +10,4 @@ about:
 
 ![](images/clipboard-1900424418.png){width="225"}
 
-I am a fourth-year Honors student at Dominican University majoring in Neuroscience and minoring in Chemistry and Theology. In addition to receiving the O'Hanlon Summer Scholar Award to study learning and memory in the Slug Lab the summer of 2026, I enrolled in a 1-week R Crash Course. I want to expand my coding skills because of their relevant applications in medicine and research.
+I am a fourth-year Honors student at Dominican University majoring in Neuroscience and minoring in Chemistry and Theology. In addition to receiving the O’Hanlon Summer Scholar Award to study learning and memory in the Slug Lab this summer of 2026, I enrolled in a 1-week R Crash Course. I want to expand my coding skills because of their relevant applications in medicine and research.
