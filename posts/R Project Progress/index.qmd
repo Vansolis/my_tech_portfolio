@@ -1,13 +1,13 @@
 ---
 title: "Breast Cancer Mortality Rates and Global Development Indices"
-subtitle: "R Project Workflow and Analysis Progress"
+subtitle: "R Project Workflow and Analysis"
 author: "V.S"
 date: "2026-08-20"
 ---
 
 After learning some basic R skills these past three days, it is now time to create my own project!
 
-This data set on global trends and forecasts of breast cancer interests me:
+This dataset on global trends and forecasts of breast cancer interests me:
 
 <https://www.nature.com/articles/s41597-023-02253-5>
 
@@ -28,7 +28,7 @@ bc_hdi <- readxl::read_excel(path = "/cloud/project/GBD for BC.xlsx", sheet = 8)
 # Filter down to "Deaths" in the "measure" column
 # Filter down to "Rate" in the "metric" column
 # Filter down to "1990" in the "year" column 
-# Filter down to "Age-standardized" in the "age" column
+# Filter down to "Age-standardized" in the "age" column to avoid age bias
 
 
 filtered_data <- bc_deaths |> 
@@ -44,13 +44,11 @@ filtered_data <- bc_deaths |>
 
 merged_data <- merge(filtered_data, bc_hdi, by.x = "location", by.y = "Country")
 
-# Sort countries by HDI in ascending order, pulling the first and last rows
+# Sort countries by HDI in ascending order, pulling the first (lowest HDI) and last (highest HDI) rows
 
 extreme_data <- merged_data |> 
   arrange(HDI) |>
   slice(c(1, n()))
-
-
 
 # Scatterplot of death rates vs. HDI
 
@@ -67,7 +65,7 @@ ggplot(merged_data, aes(x = HDI, y = val)) +
     mapping = aes(x = HDI, y = val-1, label = location)
   )
 
-
+# Use geom_label to display the names of the highest and lowest HDI countries below their corresponding dots 
 
 ```
 
@@ -86,7 +84,7 @@ bc_region_SDI <- readxl::read_excel(path = "/cloud/project/GBD for BC.xlsx", she
 # Filter down to "Deaths" in the "measure" column
 # Filter down to "Rate" in the "metric" column
 # Filter down to "1990" in the "year" column
-# Filter down to "Age-standardized" in the "age" column
+# Filter down to "Age-standardized" in the "age" column to avoid age bias
 
 filtered_data <- bc_region_SDI |>
   filter(
@@ -97,17 +95,13 @@ filtered_data <- bc_region_SDI |>
   )
 
 
-# Use levels to reorder SDI categories 
+# Convert data into a factor to create list of allowed categories  
+# Reorder SDI categories 
 
 filtered_data$location <- factor(
   filtered_data$location, 
   levels = c("Low SDI", "Low-middle SDI", "Middle SDI", "High-middle SDI", "High SDI", "Global")
 )
-
-
-class(filtered_data$location)
-# Returns as "factor"
-
 
 
 # Graph of death rates vs. SDI 
@@ -129,3 +123,11 @@ ggplot(filtered_data, aes(x = location, y = val)) +
     y = "Age-Standardized Death Rate (ASDR) per 100,000" 
   )
 ```
+
+My predictions for both of the graphs were incorrect.
+
+Industrialized lifestyles and more accurate reportings actually contributed to increased mortality rates in high HDI and SDI nations ​in 1990.
+
+After the widespread implementation of breast cancer screenings/prevention and therapeutic advancements, mortality rates in high HDI and SDI nations decreased, yet they increased in low HDI and SDI nations.
+
+This demonstrates how health disparities disproportionately burden nations scoring low on development indices.

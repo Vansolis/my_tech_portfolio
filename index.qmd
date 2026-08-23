@@ -12,4 +12,4 @@ page-layout: full
 title-block-banner: true
 ---
 
-Welcome to Vanessa Solis' portfolio! This space is designated to share my work from a 1-week crash course on Data Science using R and other professional projects.
+Welcome! This space is designated for sharing my work from a 1-week R Crash Course I took at Dominican University. I look forward to posting about other professional projects soon.
