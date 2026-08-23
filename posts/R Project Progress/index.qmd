@@ -1,7 +1,9 @@
 ---
-title: "Breast Cancer Mortality Rates and Global Development Indices""
-subtitle: R Project Workflow and Analysis Progress
-date: 2026-08-20"
+
+---
+title: "Breast Cancer Mortality Rates and Global Development Indices"
+subtitle: "R Project Workflow and Analysis Progress"
+date: "2026-08-20"
 ---
 
 After learning some basic R skills these past three days, it is now time to create my own project!
@@ -12,7 +14,7 @@ This data set on global trends and forecasts of breast cancer interests me:
 
 ## **#1: Does Human Development Index (HDI) relate to breast cancer mortality rate?**
 
-Prediction: Lower HDI -\> Higher ASDR; Higher HDI -\> Lower ASDR
+Prediction: Higher HDI -\> Lower ASDR; Lower HDI -\> Higher ASDR;
 
 ```{r}
 
@@ -35,7 +37,7 @@ filtered_data <- bc_deaths |>
     measure == "Deaths",
     metric == "Rate",
     age == "Age-standardized", 
-    year == 1990
+    year == "1990"
   )
 
 
@@ -70,11 +72,9 @@ ggplot(merged_data, aes(x = HDI, y = val)) +
 
 ```
 
-![](images/clipboard-3100991468.png)
-
 ## **#2: Does Socio-demographic Index (SDI) relate to breast cancer mortality rate?**
 
-Prediction: Lower SDI -\> Higher ASDR; Higher SDI -\> Lower ASDR
+Prediction: Higher SDI -\> Lower ASDR; Lower SDI -\> Higher ASDR;
 
 ```{r}
 library(readxl)
@@ -105,7 +105,7 @@ filtered_data$location <- factor(
   levels = c("Low SDI", "Low-middle SDI", "Middle SDI", "High-middle SDI", "High SDI", "Global")
 )
 
- 
+
 class(filtered_data$location)
 # Returns as "factor"
 
@@ -129,5 +129,3 @@ ggplot(filtered_data, aes(x = location, y = val)) +
     y = "Age-Standardized Death Rate (ASDR) per 100,000" 
   )
 ```
-
-![](images/clipboard-355279747.png)
